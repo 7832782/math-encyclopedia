@@ -1,5 +1,5 @@
 @echo off
-cd /d F:\math-encyclopedia
+cd /d D:\desktop\math-encyclopedia
 
 echo Stopping old servers...
 taskkill /F /IM node.exe >nul 2>&1

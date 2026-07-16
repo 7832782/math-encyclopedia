@@ -1,4 +1,5 @@
 # Quartz build output
+.quartz/
 .quartz-cache/
 public/
 

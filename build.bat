@@ -1,5 +1,5 @@
 @echo off
-cd /d F:\math-encyclopedia
+cd /d D:\desktop\math-encyclopedia
 echo Building site...
 call npx quartz build
 if %ERRORLEVEL% neq 0 (
