@@ -5,6 +5,17 @@
   var width = container.clientWidth || 800;
   var height = Math.min(600, width * 0.6);
 
+  // 站点可能部署在子路径下（如 /math-encyclopedia/），所有地址必须相对脚本自身位置解析，
+  // 不能写根绝对路径 /static/... 或 /tags/...，否则子路径部署会 404。
+  var selfScript = document.currentScript;
+  if (!selfScript) {
+    var found = document.querySelectorAll('script[src*="tag-cloud.js"]');
+    selfScript = found.length ? found[found.length - 1] : null;
+  }
+  var BASE = selfScript
+    ? selfScript.src.replace(/static\/tag-cloud\.js.*$/, "")
+    : new URL("./", window.location.href).href.replace(/tags\/$/, "");
+
   var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("width", width);
   svg.setAttribute("height", height);
@@ -13,7 +24,7 @@
   container.appendChild(svg);
 
   // Load tags from contentIndex
-  fetch("/static/contentIndex.json")
+  fetch(BASE + "static/contentIndex.json")
     .then(function (r) { return r.json(); })
     .then(function (data) {
       var tagMap = {};
@@ -70,7 +81,7 @@
 
       // Click -> navigate to tag page
       bubbles.on("click", function (e, d) {
-        window.location.href = "/tags/" + encodeURIComponent(d.data.name);
+        window.location.href = BASE + "tags/" + encodeURIComponent(d.data.name);
       });
 
       // Hover tooltip
