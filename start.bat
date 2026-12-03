@@ -1,5 +1,5 @@
 @echo off
-cd /d D:\desktop\math-encyclopedia
+cd /d "%~dp0"
 echo Killing old server...
 taskkill /F /IM node.exe >nul 2>&1
 timeout /t 2 >nul
